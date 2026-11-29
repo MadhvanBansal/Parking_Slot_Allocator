@@ -295,6 +295,7 @@ def allocate_parking_slot():
         connection.close()
 
 
+
 @app.route('/api/exit', methods=['POST'])
 def exit_parking_slot():
     payload = request.get_json(silent=True) or {}
@@ -377,7 +378,5 @@ def exit_parking_slot():
         return jsonify({"success": False, "message": f"Database error: {error}"}), 500
     finally:
         connection.close()
-
-
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
